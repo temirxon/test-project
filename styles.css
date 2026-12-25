@@ -1,10 +1,12 @@
 /* Цвета в одном месте: поменяйте значение, и изменится вся страница */
 :root {
-  --paper: #e4edf1;
-  --ink: #15233f;
-  --muted: #4a5a75;
-  --line: #a9bcc9;
-  --accent: #c93820;
+  --page: #fbfcf8;
+  --ink: #10302f;
+  --muted: #48615f;
+  --line: #c3d3cf;
+  --turquoise: #0b6e78;
+  --water: #a9d8da;
+  --accent: #ffd23f;
   --white: #fff;
 }
 
@@ -14,31 +16,35 @@ html { scroll-behavior: smooth; }
 
 body {
   margin: 0;
-  background: var(--paper);
+  background: var(--page);
   color: var(--ink);
-  font: 1.125rem/1.55 Bahnschrift, "DIN Alternate", "Segoe UI", sans-serif;
+  font: 1.125rem/1.55 "Trebuchet MS", "Segoe UI", sans-serif;
 }
 
-.top, main, footer {
+.top, .hero, main, footer {
   width: min(72rem, 100% - 2.5rem);
   margin-inline: auto;
 }
 
 a { color: inherit; text-underline-offset: 0.25em; }
 
-:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+:focus-visible { outline: 3px solid var(--turquoise); outline-offset: 3px; }
+
+.cover :focus-visible { outline-color: var(--accent); }
 
 h1, h2, h3, p { margin: 0; }
 
-h1, h2 { line-height: 1.05; text-wrap: balance; }
+h1, h2 { line-height: 1.1; text-wrap: balance; }
 
-h1 { font-size: clamp(2.6rem, 6vw, 4.75rem); }
+h1 { font-size: clamp(2.3rem, 5vw, 4rem); }
 
 h2 { font-size: clamp(2rem, 4vw, 3rem); }
 
 h3 { font-size: 1.35rem; line-height: 1.3; }
 
-/* Шапка */
+/* Шапка и первый экран */
+.cover { background: var(--turquoise); color: var(--white); }
+
 .top {
   display: flex;
   flex-wrap: wrap;
@@ -51,13 +57,12 @@ h3 { font-size: 1.35rem; line-height: 1.3; }
 
 nav { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; }
 
-/* Первый экран */
 .hero {
   display: grid;
   grid-template-columns: 1fr 1fr;
   align-items: center;
-  gap: 3rem;
-  padding-block: 2rem 5rem;
+  gap: 4rem;
+  padding-block: 1rem 4rem;
 }
 
 .hero-text p { max-width: 30rem; margin-block: 1.5rem 2rem; font-size: 1.25rem; }
@@ -65,85 +70,123 @@ nav { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; }
 .button {
   display: inline-block;
   padding: 0.8rem 1.5rem;
-  border: 0;
+  border: 2px solid var(--accent);
   border-radius: 4px;
   background: var(--accent);
-  color: var(--white);
+  color: var(--ink);
   font: inherit;
+  font-weight: 700;
   text-decoration: none;
   cursor: pointer;
 }
 
-.button:hover { background: var(--ink); }
+.button:hover { background: var(--white); border-color: var(--white); }
 
-.sky { margin: 0; }
+.quiet { background: none; border-color: var(--white); color: var(--white); }
 
-.sky svg { display: block; width: 100%; }
+.quiet:hover { color: var(--ink); }
 
-.sky figcaption { display: grid; gap: 0.5rem; margin-top: 1rem; }
+/* Схема маршрута */
+.walk { width: 100%; max-width: 27rem; justify-self: end; }
 
-.sky figcaption span { color: var(--muted); font-size: 1rem; }
+.walk svg { display: block; width: 100%; }
 
-.sky input { width: 100%; accent-color: var(--accent); }
+.land { fill: #f1f5e8; }
 
-.sky output { font-variant-numeric: tabular-nums; }
+.water { fill: var(--water); }
 
-.map-disc { fill: var(--white); stroke: var(--ink); stroke-width: 2; }
+.water-name { fill: var(--turquoise); font-size: 17px; font-style: italic; }
 
-.map-ring { fill: none; stroke: var(--line); }
+.path { fill: none; stroke: var(--turquoise); stroke-width: 4; stroke-dasharray: 2 9; stroke-linecap: round; }
 
-.map-line { stroke: var(--muted); stroke-width: 1.5; }
+.point { cursor: pointer; }
 
-.map-star { fill: var(--ink); }
+.point circle { fill: var(--white); stroke: var(--turquoise); stroke-width: 4; }
 
-.map-pole { fill: var(--accent); }
+.point text { fill: var(--ink); font-size: 18px; }
 
-.map-label { fill: var(--ink); font-size: 15px; text-anchor: middle; }
+.point .number { font-size: 15px; font-weight: 700; text-anchor: middle; }
 
-/* Программа вечера */
-.evening { padding-block: 4rem; border-top: 2px solid var(--ink); }
+.point.current circle { fill: var(--accent); stroke: var(--ink); }
 
-.evening ol { margin: 2.5rem 0 0; padding: 0; list-style: none; }
+.point.current .name { font-weight: 700; }
 
-.evening li {
+.point:focus-visible { outline: none; }
+
+.point:focus-visible circle { stroke: var(--ink); stroke-width: 7; }
+
+.stop-now { min-height: 9.5rem; padding-block: 1rem; }
+
+.stop-now h2 { margin-bottom: 0.35rem; font-size: 1.35rem; }
+
+/* Список остановок */
+.route { padding-block: 5rem; }
+
+.route ol {
   display: grid;
-  grid-template-columns: 9rem 1fr;
-  gap: 1.5rem;
-  padding-block: 1.25rem;
-  border-top: 1px solid var(--line);
+  grid-template-columns: 1fr 1fr;
+  gap: 0 4rem;
+  margin: 2.5rem 0 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: stop;
 }
 
-.evening time { font-size: 1.35rem; line-height: 1.3; font-variant-numeric: tabular-nums; }
+.route li {
+  position: relative;
+  padding: 1.5rem 0 1.5rem 3.5rem;
+  border-top: 2px solid var(--line);
+  counter-increment: stop;
+}
+
+.route li::before {
+  content: counter(stop);
+  position: absolute;
+  left: 0;
+  width: 2.25rem;
+  background: var(--accent);
+  border-radius: 50%;
+  font-weight: 700;
+  line-height: 2.25rem;
+  text-align: center;
+}
+
+.route li p { margin-top: 0.35rem; color: var(--muted); }
 
 /* Запись */
 .join {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 3rem;
+  gap: 4rem;
   margin-bottom: 3rem;
-  padding: clamp(1.5rem, 5vw, 4rem);
-  background: var(--ink);
-  color: var(--white);
+  padding-block: 4rem;
+  border-top: 6px solid var(--turquoise);
 }
 
-.join div p { max-width: 26rem; margin-top: 1.25rem; }
+.join div p { max-width: 28rem; margin-top: 1.25rem; }
 
-.join :focus-visible { outline-color: var(--white); }
+.join dl { max-width: 28rem; margin: 2rem 0 0; }
 
-.join .button:hover { background: var(--white); color: var(--ink); }
+.join dl div { display: grid; grid-template-columns: 9rem 1fr; gap: 1rem; padding-block: 0.6rem; border-top: 1px solid var(--line); }
 
-form { display: grid; justify-items: start; gap: 0.75rem; }
+.join dt { color: var(--muted); }
+
+.join dd { margin: 0; }
+
+.join .button:hover { background: var(--ink); border-color: var(--ink); color: var(--white); }
+
+form { display: grid; align-content: start; justify-items: start; gap: 0.75rem; }
 
 fieldset { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; margin: 0 0 0.5rem; padding: 0; border: 0; }
 
 legend { padding: 0; margin-bottom: 0.5rem; }
 
-input[type="radio"] { accent-color: var(--accent); }
+input[type="radio"] { accent-color: var(--turquoise); }
 
 #name {
   width: 100%;
   padding: 0.75rem;
-  border: 0;
+  border: 2px solid var(--muted);
   border-radius: 4px;
   background: var(--white);
   color: var(--ink);
@@ -156,9 +199,10 @@ footer { padding-block: 0 2.5rem; color: var(--muted); font-size: 1rem; }
 
 /* Телефон: всё в одну колонку */
 @media (max-width: 48rem) {
-  .hero, .join { grid-template-columns: minmax(0, 1fr); gap: 2.5rem; }
-  .hero { padding-block: 1rem 3.5rem; }
-  .evening li { grid-template-columns: 4.5rem 1fr; gap: 1rem; }
+  .hero, .route ol, .join { grid-template-columns: minmax(0, 1fr); }
+  .hero, .join { gap: 2.5rem; }
+  .walk { justify-self: start; }
+  .route { padding-block: 3.5rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
