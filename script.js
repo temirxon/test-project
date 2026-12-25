@@ -2,6 +2,7 @@
 const constellations = [
   {
     name: "Большая Медведица",
+    labelAbove: true,
     stars: [[11.06, 61.75], [11.03, 56.38], [11.9, 53.69], [12.26, 57.03], [12.9, 55.96], [13.4, 54.93], [13.79, 49.31]],
     lines: [[0, 1], [1, 2], [2, 3], [3, 0], [3, 4], [4, 5], [5, 6]],
   },
@@ -57,7 +58,7 @@ function drawSky() {
   shape("circle", { class: "map-disc", r: RADIUS });
   for (const part of [0.25, 0.5, 0.75]) shape("circle", { class: "map-ring", r: RADIUS * part });
 
-  for (const { name, stars, lines } of constellations) {
+  for (const { name, stars, lines, labelAbove } of constellations) {
     const points = stars.map((star) => position(star, hour));
     for (const [from, to] of lines) {
       shape("line", { class: "map-line", x1: points[from].x, y1: points[from].y, x2: points[to].x, y2: points[to].y });
@@ -65,8 +66,12 @@ function drawSky() {
     for (const { x, y } of points) shape("circle", { class: "map-star", cx: x, cy: y, r: 4.5 });
 
     const middle = points.reduce((sum, { x }) => sum + x, 0) / points.length;
-    const bottom = Math.max(...points.map(({ y }) => y));
-    shape("text", { class: "map-label", x: middle, y: bottom + 22 }, name);
+    const heights = points.map(({ y }) => y);
+    // Сдвигаем подпись к центру, если она не помещается в круг
+    const labelY = labelAbove ? Math.min(...heights) - 14 : Math.max(...heights) + 22;
+    const limit = Math.sqrt(RADIUS ** 2 - labelY ** 2) - name.length * 4.5 - 10;
+    const labelX = Math.max(-limit, Math.min(limit, middle));
+    shape("text", { class: "map-label", x: labelX, y: labelY }, name);
   }
 
   const pole = position([2.53, 89.26], hour);
