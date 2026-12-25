@@ -3,73 +3,97 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Тихое небо: вечера у телескопа</title>
-  <meta name="description" content="Вечерние наблюдения за звёздами для небольших групп. Учебный проект.">
+  <title>Казань пешком: экскурсия от Кремля до озера Кабан</title>
+  <meta name="description" content="Пешая экскурсия по центру Казани: шесть остановок от Кремля до Старо-Татарской слободы. Учебный проект.">
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="styles.css">
   <script src="script.js" defer></script>
 </head>
 <body>
-  <header class="top">
-    <a class="logo" href="#start">Тихое небо</a>
-    <nav aria-label="Разделы страницы">
-      <a href="#evening">Как проходит вечер</a>
-      <a href="#join">Записаться</a>
-    </nav>
-  </header>
+  <div class="cover" id="start">
+    <header class="top">
+      <a class="logo" href="#start">Казань пешком</a>
+      <nav aria-label="Разделы страницы">
+        <a href="#route">Маршрут</a>
+        <a href="#join">Записаться</a>
+      </nav>
+    </header>
 
-  <main>
-    <section class="hero" id="start">
+    <section class="hero">
       <div class="hero-text">
-        <h1>Проведите вечер под&nbsp;звёздами</h1>
-        <p>Встречаемся за городом, настраиваем телескоп и учимся находить созвездия. Опыт не нужен.</p>
-        <a class="button" href="#join">Выбрать вечер</a>
+        <h1>От Кремля до озера Кабан за одну прогулку</h1>
+        <p>Шесть остановок в центре Казани: белые стены Кремля, шумная улица Баумана и старые татарские кварталы.</p>
+        <a class="button" href="#join">Выбрать день</a>
       </div>
 
-      <figure class="sky">
-        <svg id="sky-map" viewBox="-260 -260 520 520" role="img" aria-label="Карта звёзд вокруг Полярной звезды"></svg>
-        <figcaption>
-          <label for="hour">Северное небо в середине января, <output id="hour-text" for="hour">21:00</output></label>
-          <input id="hour" type="range" min="19" max="26" step="0.5" value="21">
-          <span>Подвигайте ползунок: небо повернётся вокруг Полярной звезды.</span>
-        </figcaption>
-      </figure>
+      <div class="walk">
+        <svg id="map" viewBox="0 0 520 600" role="group" aria-label="Схема маршрута, шесть остановок">
+          <rect class="land" width="520" height="600" rx="6"/>
+          <path class="water" d="M0 6Q0 0 6 0H514Q520 0 520 6V62C450 40 390 34 310 26S120 14 0 40Z"/>
+          <path class="water" d="M385 385C420 372 470 385 480 420S500 520 520 545V594Q520 600 514 600H400C372 560 392 520 372 480S352 398 385 385Z"/>
+          <text class="water-name" x="400" y="30">Казанка</text>
+          <text class="water-name" x="398" y="470">Кабан</text>
+          <path class="path" d="M230 180L140 135L175 80L230 180L290 320L345 430L265 535"/>
+        </svg>
+        <div class="stop-now" aria-live="polite">
+          <h2 id="stop-title">Спасская башня</h2>
+          <p id="stop-text"></p>
+        </div>
+        <button class="button quiet" id="next" type="button">Следующая остановка</button>
+      </div>
     </section>
+  </div>
 
-    <section class="evening" id="evening">
-      <h2>Как проходит вечер</h2>
-      <ol>
-        <li>
-          <time>20:00</time>
-          <div><h3>Сбор и чай</h3><p>Знакомимся и ждём, пока глаза привыкнут к темноте.</p></div>
+  <main>
+    <section class="route" id="route">
+      <h2>Маршрут</h2>
+      <ol id="stops">
+        <li data-x="230" data-y="180" data-side="right">
+          <h3>Спасская башня</h3>
+          <p>Встречаемся у главного входа в Кремль. С 2000 года Казанский кремль входит в список Всемирного наследия ЮНЕСКО.</p>
         </li>
-        <li>
-          <time>20:30</time>
-          <div><h3>Небо без приборов</h3><p>Находим Большую Медведицу, Полярную звезду и Кассиопею.</p></div>
+        <li data-x="140" data-y="135" data-side="left">
+          <h3>Кул-Шариф</h3>
+          <p>Мечеть с бирюзовыми куполами открыли в 2005 году, к тысячелетию города. Рядом стоит Благовещенский собор XVI века.</p>
         </li>
-        <li>
-          <time>21:15</time>
-          <div><h3>Телескоп</h3><p>По очереди смотрим на Луну, планеты и звёздные скопления.</p></div>
+        <li data-x="175" data-y="80" data-side="right">
+          <h3>Башня Сююмбике</h3>
+          <p>Семь ярусов, около 58 метров и заметный наклон. Когда именно её построили, историки спорят до сих пор.</p>
         </li>
-        <li>
-          <time>23:00</time>
-          <div><h3>Дорога домой</h3><p>Если небо затянуло облаками, переносим встречу на другой вечер.</p></div>
+        <li data-x="290" data-y="320" data-side="right">
+          <h3>Улица Баумана</h3>
+          <p>Главная пешеходная улица тянется от Кремля к площади Тукая. Останавливаемся у колокольни Богоявленского собора.</p>
+        </li>
+        <li data-x="345" data-y="430" data-side="left">
+          <h3>Берег озера</h3>
+          <p>Выходим к Нижнему Кабану. По легенде, где-то на дне озера спрятана ханская казна.</p>
+        </li>
+        <li data-x="265" data-y="535" data-side="left">
+          <h3>Мечеть Марджани</h3>
+          <p>Заканчиваем в Старо-Татарской слободе. Эту каменную мечеть построили в 1766–1770 годах с разрешения Екатерины II.</p>
         </li>
       </ol>
     </section>
 
     <section class="join" id="join">
       <div>
-        <h2>Выберите вечер</h2>
-        <p>В группе до восьми человек. Возьмите тёплую одежду, остальное есть на месте.</p>
+        <h2>Выберите день</h2>
+        <p>Наденьте удобную обувь: почти весь путь проходим пешком. Для мечетей понадобится одежда, закрывающая плечи и колени, а женщинам ещё и платок.</p>
+        <dl>
+          <div><dt>Начало</dt><dd>11:00, у Спасской башни</dd></div>
+          <div><dt>Длительность</dt><dd>3 часа</dd></div>
+          <div><dt>Группа</dt><dd>до 12 человек</dd></div>
+          <div><dt>Цена</dt><dd>1 200 ₽ с человека</dd></div>
+          <div><dt>Вопросы</dt><dd>hello@example.com</dd></div>
+        </dl>
       </div>
       <form id="join-form">
         <fieldset>
           <legend>День</legend>
-          <label><input type="radio" name="day" value="пятницу" checked> Пятница</label>
-          <label><input type="radio" name="day" value="субботу"> Суббота</label>
+          <label><input type="radio" name="day" value="субботу" checked> Суббота</label>
+          <label><input type="radio" name="day" value="воскресенье"> Воскресенье</label>
         </fieldset>
-        <label class="field" for="name">Ваше имя</label>
+        <label for="name">Ваше имя</label>
         <input id="name" name="name" type="text" autocomplete="given-name" maxlength="60" required>
         <button class="button" type="submit">Записаться</button>
         <p id="form-message" role="status"></p>
@@ -77,6 +101,6 @@
     </section>
   </main>
 
-  <footer>Учебный проект. Клуб вымышленный, форма ничего не отправляет.</footer>
+  <footer>Учебный проект. Экскурсия, цена, расписание и почта придуманы для примера, форма ничего не отправляет. Схема упрощённая, не для навигации.</footer>
 </body>
 </html>
