@@ -1,0 +1,166 @@
+/* Цвета в одном месте: поменяйте значение, и изменится вся страница */
+:root {
+  --paper: #e4edf1;
+  --ink: #15233f;
+  --muted: #4a5a75;
+  --line: #a9bcc9;
+  --accent: #c93820;
+  --white: #fff;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 1.125rem/1.55 Bahnschrift, "DIN Alternate", "Segoe UI", sans-serif;
+}
+
+.top, main, footer {
+  width: min(72rem, 100% - 2.5rem);
+  margin-inline: auto;
+}
+
+a { color: inherit; text-underline-offset: 0.25em; }
+
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+h1, h2, h3, p { margin: 0; }
+
+h1, h2 { line-height: 1.05; text-wrap: balance; }
+
+h1 { font-size: clamp(2.6rem, 6vw, 4.75rem); }
+
+h2 { font-size: clamp(2rem, 4vw, 3rem); }
+
+h3 { font-size: 1.35rem; line-height: 1.3; }
+
+/* Шапка */
+.top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem 2rem;
+  padding-block: 1.5rem;
+}
+
+.logo { font-weight: 700; text-decoration: none; }
+
+nav { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; }
+
+/* Первый экран */
+.hero {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 3rem;
+  padding-block: 2rem 5rem;
+}
+
+.hero-text p { max-width: 30rem; margin-block: 1.5rem 2rem; font-size: 1.25rem; }
+
+.button {
+  display: inline-block;
+  padding: 0.8rem 1.5rem;
+  border: 0;
+  border-radius: 4px;
+  background: var(--accent);
+  color: var(--white);
+  font: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.button:hover { background: var(--ink); }
+
+.sky { margin: 0; }
+
+.sky svg { display: block; width: 100%; }
+
+.sky figcaption { display: grid; gap: 0.5rem; margin-top: 1rem; }
+
+.sky figcaption span { color: var(--muted); font-size: 1rem; }
+
+.sky input { width: 100%; accent-color: var(--accent); }
+
+.sky output { font-variant-numeric: tabular-nums; }
+
+.map-disc { fill: var(--white); stroke: var(--ink); stroke-width: 2; }
+
+.map-ring { fill: none; stroke: var(--line); }
+
+.map-line { stroke: var(--muted); stroke-width: 1.5; }
+
+.map-star { fill: var(--ink); }
+
+.map-pole { fill: var(--accent); }
+
+.map-label { fill: var(--ink); font-size: 15px; text-anchor: middle; }
+
+/* Программа вечера */
+.evening { padding-block: 4rem; border-top: 2px solid var(--ink); }
+
+.evening ol { margin: 2.5rem 0 0; padding: 0; list-style: none; }
+
+.evening li {
+  display: grid;
+  grid-template-columns: 9rem 1fr;
+  gap: 1.5rem;
+  padding-block: 1.25rem;
+  border-top: 1px solid var(--line);
+}
+
+.evening time { font-size: 1.35rem; line-height: 1.3; font-variant-numeric: tabular-nums; }
+
+/* Запись */
+.join {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  margin-bottom: 3rem;
+  padding: clamp(1.5rem, 5vw, 4rem);
+  background: var(--ink);
+  color: var(--white);
+}
+
+.join div p { max-width: 26rem; margin-top: 1.25rem; }
+
+.join :focus-visible { outline-color: var(--white); }
+
+.join .button:hover { background: var(--white); color: var(--ink); }
+
+form { display: grid; justify-items: start; gap: 0.75rem; }
+
+fieldset { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; margin: 0 0 0.5rem; padding: 0; border: 0; }
+
+legend { padding: 0; margin-bottom: 0.5rem; }
+
+input[type="radio"] { accent-color: var(--accent); }
+
+#name {
+  width: 100%;
+  padding: 0.75rem;
+  border: 0;
+  border-radius: 4px;
+  background: var(--white);
+  color: var(--ink);
+  font: inherit;
+}
+
+#form-message { min-height: 3.1em; }
+
+footer { padding-block: 0 2.5rem; color: var(--muted); font-size: 1rem; }
+
+/* Телефон: всё в одну колонку */
+@media (max-width: 48rem) {
+  .hero, .join { grid-template-columns: minmax(0, 1fr); gap: 2.5rem; }
+  .hero { padding-block: 1rem 3.5rem; }
+  .evening li { grid-template-columns: 4.5rem 1fr; gap: 1rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}

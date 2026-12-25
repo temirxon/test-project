@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Тихое небо: вечера у телескопа</title>
+  <meta name="description" content="Вечерние наблюдения за звёздами для небольших групп. Учебный проект.">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="top">
+    <a class="logo" href="#start">Тихое небо</a>
+    <nav aria-label="Разделы страницы">
+      <a href="#evening">Как проходит вечер</a>
+      <a href="#join">Записаться</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="start">
+      <div class="hero-text">
+        <h1>Проведите вечер под&nbsp;звёздами</h1>
+        <p>Встречаемся за городом, настраиваем телескоп и учимся находить созвездия. Опыт не нужен.</p>
+        <a class="button" href="#join">Выбрать вечер</a>
+      </div>
+
+      <figure class="sky">
+        <svg id="sky-map" viewBox="-260 -260 520 520" role="img" aria-label="Карта звёзд вокруг Полярной звезды"></svg>
+        <figcaption>
+          <label for="hour">Северное небо в середине января, <output id="hour-text" for="hour">21:00</output></label>
+          <input id="hour" type="range" min="18" max="26" step="0.5" value="21">
+          <span>Подвигайте ползунок: небо повернётся вокруг Полярной звезды.</span>
+        </figcaption>
+      </figure>
+    </section>
+
+    <section class="evening" id="evening">
+      <h2>Как проходит вечер</h2>
+      <ol>
+        <li>
+          <time>20:00</time>
+          <div><h3>Сбор и чай</h3><p>Знакомимся и ждём, пока глаза привыкнут к темноте.</p></div>
+        </li>
+        <li>
+          <time>20:30</time>
+          <div><h3>Небо без приборов</h3><p>Находим Большую Медведицу, Полярную звезду и Кассиопею.</p></div>
+        </li>
+        <li>
+          <time>21:15</time>
+          <div><h3>Телескоп</h3><p>По очереди смотрим на Луну, планеты и звёздные скопления.</p></div>
+        </li>
+        <li>
+          <time>23:00</time>
+          <div><h3>Дорога домой</h3><p>Если небо затянуло облаками, переносим встречу на другой вечер.</p></div>
+        </li>
+      </ol>
+    </section>
+
+    <section class="join" id="join">
+      <div>
+        <h2>Выберите вечер</h2>
+        <p>В группе до восьми человек. Возьмите тёплую одежду, остальное есть на месте.</p>
+      </div>
+      <form id="join-form">
+        <fieldset>
+          <legend>День</legend>
+          <label><input type="radio" name="day" value="пятницу" checked> Пятница</label>
+          <label><input type="radio" name="day" value="субботу"> Суббота</label>
+        </fieldset>
+        <label class="field" for="name">Ваше имя</label>
+        <input id="name" name="name" type="text" autocomplete="given-name" maxlength="60" required>
+        <button class="button" type="submit">Записаться</button>
+        <p id="form-message" role="status"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer>Учебный проект. Клуб вымышленный, форма ничего не отправляет.</footer>
+</body>
+</html>
