@@ -119,6 +119,15 @@ nav { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; }
 
 .stop-now h2 { margin-bottom: 0.35rem; font-size: 1.35rem; }
 
+/* Большая цитата */
+.quote { margin: 0 0 3rem; padding: clamp(2.5rem, 6vw, 5rem) 1.25rem; color: var(--ink); background: var(--accent); }
+
+.quote blockquote, .quote figcaption { max-width: 72rem; margin: 0 auto; }
+
+.quote blockquote { font-size: clamp(2.4rem, 7.5vw, 6rem); font-weight: 700; line-height: 1.1; text-wrap: balance; }
+
+.quote figcaption { margin-top: 2rem; font-size: clamp(1.15rem, 2.2vw, 1.75rem); }
+
 /* Список остановок */
 .route { padding-block: 5rem; }
 
